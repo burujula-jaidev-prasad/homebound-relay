@@ -37,6 +37,9 @@ export function Step1Enroll({
     profile.email || 'jaidev.prasad@gmail.com',
   );
   const [city, setCity] = useState(profile.city || 'Bengaluru');
+  const [workplaceOrCollege, setWorkplaceOrCollege] = useState(
+    profile.workplaceOrCollege || '',
+  );
   const [hometown, setHometown] = useState(
     profile.hometown || hometownCities[0],
   );
@@ -71,13 +74,15 @@ export function Step1Enroll({
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    const orgLabel = workplaceOrCollege.trim() || city.trim() || 'Bengaluru';
     const updatedProfile = {
       role,
       name: name.trim() || 'Jaidev Prasad',
       phone: phone.trim() || '+91 98XXX XX410',
       email: email.trim() || 'jaidev.prasad@gmail.com',
       city: city.trim() || 'Bengaluru',
-      college: city.trim() || 'Bengaluru',
+      workplaceOrCollege: workplaceOrCollege.trim(),
+      college: orgLabel,
       hometown,
     };
     onUpdateProfile(updatedProfile);
@@ -276,6 +281,19 @@ export function Step1Enroll({
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Bengaluru"
                 className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Workplace or College <span className="font-normal normal-case text-zinc-500">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                value={workplaceOrCollege}
+                onChange={(e) => setWorkplaceOrCollege(e.target.value)}
+                placeholder="e.g. Infosys, TCS, or Christ University"
+                className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white placeholder:text-zinc-500 focus:border-[#E50914] focus:outline-none"
               />
             </div>
           </div>

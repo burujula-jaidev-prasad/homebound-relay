@@ -24,6 +24,7 @@ const DEFAULT_PROFILE = {
   phone: '+91 98XXX XX410',
   email: 'jaidev.prasad@gmail.com',
   city: 'Bengaluru',
+  workplaceOrCollege: '',
   college: 'Bengaluru',
   hometown: 'Kochi (Kerala)',
 };
