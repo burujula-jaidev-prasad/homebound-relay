@@ -12,7 +12,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  VERIFICATION_CHOICES,
   estimateFairFuelShare,
   extractShortCityName,
 } from '../data/simpleData';
@@ -33,15 +32,11 @@ export function Step1Enroll({
 }) {
   const [role, setRole] = useState(profile.role || 'seeker');
   const [name, setName] = useState(profile.name || 'Jaidev Prasad');
-  const [college, setCollege] = useState(
-    profile.college || 'Bengaluru • Community Member',
+  const [phone, setPhone] = useState(profile.phone || '+91 98XXX XX410');
+  const [email, setEmail] = useState(
+    profile.email || 'jaidev.prasad@gmail.com',
   );
-  const [verifyMethod, setVerifyMethod] = useState(
-    profile.verifyMethod || 'phone',
-  );
-  const [verifyValue, setVerifyValue] = useState(
-    profile.verifyValue || '+91 98XXX XX410',
-  );
+  const [city, setCity] = useState(profile.city || 'Bengaluru');
   const [hometown, setHometown] = useState(
     profile.hometown || hometownCities[0],
   );
@@ -64,10 +59,6 @@ export function Step1Enroll({
     [originCity, destinationCity, emptySeats],
   );
 
-  const selectedVerifyObj =
-    VERIFICATION_CHOICES.find((c) => c.id === verifyMethod) ||
-    VERIFICATION_CHOICES[0];
-
   const handleAddCitySubmit = () => {
     const trimmed = newCityInput.trim();
     if (!trimmed) return;
@@ -83,10 +74,10 @@ export function Step1Enroll({
     const updatedProfile = {
       role,
       name: name.trim() || 'Jaidev Prasad',
-      college: college.trim() || 'Bengaluru • Community Member',
-      verifyMethod,
-      verifyLabel: selectedVerifyObj.label,
-      verifyValue: verifyValue.trim() || selectedVerifyObj.placeholder,
+      phone: phone.trim() || '+91 98XXX XX410',
+      email: email.trim() || 'jaidev.prasad@gmail.com',
+      city: city.trim() || 'Bengaluru',
+      college: city.trim() || 'Bengaluru',
       hometown,
     };
     onUpdateProfile(updatedProfile);
@@ -217,10 +208,10 @@ export function Step1Enroll({
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold text-white">
-              Quick Sign In (10 Seconds)
+              Sign Up
             </h2>
             <p className="text-xs text-zinc-400 sm:text-sm">
-              Sign in normally to unlock rides along your hometown route
+              Enter your details to view or share rides going home
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
@@ -230,7 +221,7 @@ export function Step1Enroll({
         </div>
 
         <form onSubmit={handleFormSubmit} className="space-y-5">
-          {/* Name & Workplace / City */}
+          {/* Normal Sign-Up Fields: Full Name, Mobile Number, Email, Current City */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
@@ -248,54 +239,45 @@ export function Step1Enroll({
 
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Current City / Neighbourhood
+                Mobile Number
+              </label>
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98XXX XX410"
+                className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="jaidev.prasad@gmail.com"
+                className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Current City
               </label>
               <input
                 type="text"
                 required
-                value={college}
-                onChange={(e) => setCollege(e.target.value)}
-                placeholder="Bengaluru • Community Member"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="Bengaluru"
                 className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
               />
             </div>
-          </div>
-
-          {/* Sign-In Method */}
-          <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-              Sign In With
-            </label>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {VERIFICATION_CHOICES.map((choice) => {
-                const active = verifyMethod === choice.id;
-                return (
-                  <button
-                    key={choice.id}
-                    type="button"
-                    onClick={() => {
-                      setVerifyMethod(choice.id);
-                      setVerifyValue(choice.placeholder);
-                    }}
-                    className={`rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition ${
-                      active
-                        ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200'
-                        : 'border-white/10 bg-[#0A0A0F] text-zinc-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {choice.label}
-                  </button>
-                );
-              })}
-            </div>
-            <input
-              type="text"
-              required
-              value={verifyValue}
-              onChange={(e) => setVerifyValue(e.target.value)}
-              placeholder={selectedVerifyObj.placeholder}
-              className="mt-2.5 w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-            />
           </div>
 
           {/* Hometown City Pills + Add Friend's Place */}

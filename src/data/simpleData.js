@@ -7,24 +7,6 @@ export const DEFAULT_HOMETOWN_CITIES = [
   'Chennai (Tamil Nadu)',
 ];
 
-export const VERIFICATION_CHOICES = [
-  {
-    id: 'phone',
-    label: 'Phone Number (OTP)',
-    placeholder: '+91 98XXX XX410',
-  },
-  {
-    id: 'email',
-    label: 'Personal Email (Gmail / Yahoo)',
-    placeholder: 'jaidev.prasad@gmail.com',
-  },
-  {
-    id: 'social',
-    label: 'Google / LinkedIn',
-    placeholder: 'linkedin.com/in/jaidev-prasad',
-  },
-];
-
 export function extractShortCityName(cityLabel) {
   return (cityLabel || '').split('(')[0].trim();
 }
@@ -201,7 +183,7 @@ export const INITIAL_RIDES = [
     seatsLeft: 2,
     totalSeats: 3,
     filterTags: ['Trusted Circle', 'Same Hometown / Family'],
-    howYouKnow: '4 Mutual Contacts • Phone & LinkedIn Checked ✓',
+    howYouKnow: '4 Mutual Contacts • Phone & Email Checked ✓',
     pickupDropOptions: [
       'Indiranagar / Silk Board → Kakkanad / Edappally',
       'Electronic City Toll → Angamaly',
@@ -224,7 +206,7 @@ export const INITIAL_RIDES = [
     seatsLeft: 2,
     totalSeats: 3,
     filterTags: ['Trusted Circle', 'Same Hometown / Family'],
-    howYouKnow: 'Same Thrissur District • LinkedIn Checked ✓',
+    howYouKnow: 'Same Thrissur District • Phone & Email Checked ✓',
     pickupDropOptions: [
       'Guindy / Koyambedu → Mannuthy / Swaraj Round',
       'Sriperumbudur Toll → Palakkad Bypass',
@@ -293,7 +275,7 @@ export const INITIAL_RIDES = [
     seatsLeft: 2,
     totalSeats: 3,
     filterTags: ['Trusted Circle', 'Same Hometown / Family'],
-    howYouKnow: 'Spouse & Parents Onboard • LinkedIn Checked ✓',
+    howYouKnow: 'Spouse & Parents Onboard • Phone & Email Checked ✓',
     pickupDropOptions: [
       'Hebbal Flyover → Jubilee Hills / Gachibowli',
       'Yelahanka Bypass → Shamshabad ORR',
@@ -341,7 +323,7 @@ export const INITIAL_RIDES = [
     seatsLeft: 2,
     totalSeats: 3,
     filterTags: ['Trusted Circle'],
-    howYouKnow: '2 Mutual Contacts • LinkedIn Checked ✓',
+    howYouKnow: '2 Mutual Contacts • Phone & Email Checked ✓',
     pickupDropOptions: [
       'Silk Board → Koyambedu / Guindy',
       'Electronic City → Vellore Bypass',
@@ -364,7 +346,7 @@ export const INCOMING_HOST_REQUESTS = [
   {
     id: 'req-2',
     riderName: 'Rohan Kulkarni',
-    riderBadge: 'Product & Tech • LinkedIn Checked ✓',
+    riderBadge: 'Verified Member • Phone & Email Checked ✓',
     hometown: 'Hyderabad / Anantapur',
     note: 'Heading home for family celebration; happy to split fuel & tolls equally.',
     pickupDrop: 'Silk Board → Midway / City Drop',
@@ -433,7 +415,7 @@ export const INITIAL_URGENT_REQUESTS = [
   {
     id: 'urg-4',
     name: 'Siddharth Nair',
-    badge: 'Verified Member • LinkedIn Checked ✓',
+    badge: 'Verified Member • Phone & Email Checked ✓',
     from: 'Chennai',
     to: 'Kochi',
     reason: 'Festive train cancelled last minute — ready at Guindy or Koyambedu',
@@ -456,7 +438,7 @@ export const DPM_STEP_NOTES = {
   1: {
     framework: 'Two-Sided Onboarding & Data Minimization',
     summary:
-      'Dual-role switcher activates both seat seekers and car owners in under 10 seconds using normal Phone OTP / Personal Email / Google or LinkedIn sign-in—avoiding Aadhaar and hesitant office-email drop-offs.',
+      'Dual-role switcher activates both seat seekers and car owners with a normal Mobile Number & Email sign-up—avoiding Aadhaar, DigiLocker, and heavy document drop-offs.',
   },
   2: {
     framework: 'JTBD & Two-Sided Network Effects',

@@ -3,7 +3,7 @@ import { X, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { KinshipEmblem } from './KinshipEmblem';
 
 const PRIVACY_POINTS = [
-  'Sign in normally via Phone OTP, Email, or Google/LinkedIn (No Aadhaar or DigiLocker required).',
+  'Simple sign up with Mobile Number & Email (No Aadhaar or DigiLocker required).',
   'Phone numbers stay hidden inside the app.',
   'Safe Pay releases money only after reaching home.',
   'Trip location auto-deletes after 7 days (DPDP Act 2023).',

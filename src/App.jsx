@@ -21,44 +21,44 @@ import { RelayAssistantBot } from './components/RelayAssistantBot';
 const DEFAULT_PROFILE = {
   role: 'seeker',
   name: 'Jaidev Prasad',
-  college: 'Bengaluru • Community Member',
-  verifyMethod: 'phone',
-  verifyLabel: 'Phone Number (OTP)',
-  verifyValue: '+91 98XXX XX410',
+  phone: '+91 98XXX XX410',
+  email: 'jaidev.prasad@gmail.com',
+  city: 'Bengaluru',
+  college: 'Bengaluru',
   hometown: 'Kochi (Kerala)',
 };
 
 export function App() {
-  const [currentStep, setCurrentStep] = useLocalStorage('hbr_step_v5', 1);
-  const [dpmView, setDpmView] = useLocalStorage('hbr_dpm_v5', false);
-  const [profile, setProfile] = useLocalStorage('hbr_profile_v5', DEFAULT_PROFILE);
+  const [currentStep, setCurrentStep] = useLocalStorage('hbr_step_v6', 1);
+  const [dpmView, setDpmView] = useLocalStorage('hbr_dpm_v6', false);
+  const [profile, setProfile] = useLocalStorage('hbr_profile_v6', DEFAULT_PROFILE);
   const [hometownCities, setHometownCities] = useLocalStorage(
-    'hbr_cities_v5',
+    'hbr_cities_v6',
     DEFAULT_HOMETOWN_CITIES,
   );
-  const [rides, setRides] = useLocalStorage('hbr_rides_v5', INITIAL_RIDES);
+  const [rides, setRides] = useLocalStorage('hbr_rides_v6', INITIAL_RIDES);
   const [urgentRequests, setUrgentRequests] = useLocalStorage(
-    'hbr_urgent_v5',
+    'hbr_urgent_v6',
     INITIAL_URGENT_REQUESTS,
   );
   const [incomingRequests, setIncomingRequests] = useLocalStorage(
-    'hbr_host_reqs_v5',
+    'hbr_host_reqs_v6',
     INCOMING_HOST_REQUESTS,
   );
   const [hostViewActive, setHostViewActive] = useLocalStorage(
-    'hbr_host_view_v5',
+    'hbr_host_view_v6',
     false,
   );
   const [selectedRideId, setSelectedRideId] = useLocalStorage(
-    'hbr_selected_ride_v5',
+    'hbr_selected_ride_v6',
     INITIAL_RIDES[0].id,
   );
   const [selectedPickupDrop, setSelectedPickupDrop] = useLocalStorage(
-    'hbr_pickup_drop_v5',
+    'hbr_pickup_drop_v6',
     INITIAL_RIDES[0].pickupDropOptions[0],
   );
-  const [chatByRide, setChatByRide] = useLocalStorage('hbr_chat_v5', {});
-  const [stopIndex, setStopIndex] = useLocalStorage('hbr_stop_idx_v5', 0);
+  const [chatByRide, setChatByRide] = useLocalStorage('hbr_chat_v6', {});
+  const [stopIndex, setStopIndex] = useLocalStorage('hbr_stop_idx_v6', 0);
 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -150,7 +150,7 @@ export function App() {
     const newRide = {
       id: `ride-host-${Date.now()}`,
       hostName: hostProfile.name,
-      hostBadge: `${hostProfile.college} • ${extractShortCityName(hostProfile.hometown)}`,
+      hostBadge: `${hostProfile.city || hostProfile.college} • ${extractShortCityName(hostProfile.hometown)}`,
       origin,
       destination,
       via: 'via Main Highway',
@@ -161,7 +161,7 @@ export function App() {
       seatsLeft,
       totalSeats: seatsLeft,
       filterTags: ['Trusted Circle', 'Same Hometown / Family'],
-      howYouKnow: `${hostProfile.college} • ${hostProfile.verifyLabel} Checked ✓`,
+      howYouKnow: `${hostProfile.city || hostProfile.college} • Phone & Email Checked ✓`,
       pickupDropOptions: [
         `${origin} Start Hub → ${destination} Main Drop`,
         `${origin} Bypass → ${destination} City Center`,

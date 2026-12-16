@@ -29,7 +29,7 @@ function buildBotReply(query, { rides, hometownCities }) {
     q.includes('phone')
   ) {
     return {
-      text: 'With Safe Pay, your fuel share stays protected and goes to the Trip Host only after you reach home! No Aadhaar or DigiLocker is required—just normal Phone, Email, or Google/LinkedIn sign-in, and phone numbers stay hidden inside the app.',
+      text: 'With Safe Pay, your fuel share stays protected and goes to the Trip Host only after you reach home! No Aadhaar or DigiLocker is required—just normal Mobile Number & Email sign up, and phone numbers stay hidden inside the app.',
       action: { type: 'privacy', label: 'Open Safety & Privacy ✓' },
     };
   }
