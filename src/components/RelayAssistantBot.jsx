@@ -12,7 +12,7 @@ import { KinshipEmblem } from './KinshipEmblem';
 const BOT_QUICK_PROMPTS = [
   'Cheapest ride to Kochi?',
   'Family car to Thrissur?',
-  'Show 4-Classmate Cab Split',
+  'Show 4-Person Cab Split',
   'My train is on waitlist',
   'How does Safe Pay work?',
 ];
@@ -29,7 +29,7 @@ function buildBotReply(query, { rides, hometownCities }) {
     q.includes('phone')
   ) {
     return {
-      text: 'With Safe Pay, your fuel share stays protected and goes to the Trip Host only after you reach home! No Aadhaar or DigiLocker is required—just College/Work Email, LinkedIn, or Invite Code, and phone numbers stay hidden inside the app.',
+      text: 'With Safe Pay, your fuel share stays protected and goes to the Trip Host only after you reach home! No Aadhaar or DigiLocker is required—just normal Phone, Email, or Google/LinkedIn sign-in, and phone numbers stay hidden inside the app.',
       action: { type: 'privacy', label: 'Open Safety & Privacy ✓' },
     };
   }
@@ -139,7 +139,7 @@ export function RelayAssistantBot({
     {
       id: 'bot-welcome',
       sender: 'bot',
-      text: "Hey! I'm Relay Buddy 👋 Ask me to find a batchmate ride, check the 4-Classmate Cab Split, or explain Safe Pay!",
+      text: "Hey! I'm Relay Buddy 👋 Ask me to find a verified ride, check the 4-Person Cab Split, or explain Safe Pay!",
       action: null,
     },
   ]);

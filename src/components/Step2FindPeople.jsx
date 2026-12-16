@@ -19,7 +19,7 @@ import { KinshipScanner } from './KinshipScanner';
 
 const TRUST_FILTERS = [
   'All Verified',
-  'Same College',
+  'Trusted Circle',
   'Same Hometown / Family',
 ];
 
@@ -147,7 +147,7 @@ export function Step2FindPeople({
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Search city, batchmate, or car (Kochi, Thrissur, Madurai, Hyderabad)..."
+              placeholder="Search city, person, or car (Kochi, Thrissur, Madurai, Hyderabad)..."
               className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] py-2.5 pl-10 pr-8 text-sm text-white placeholder:text-zinc-500 focus:border-[#E50914] focus:outline-none"
             />
             {searchText && (
@@ -225,7 +225,7 @@ export function Step2FindPeople({
             <div className="flex items-center gap-2">
               <Flame className="h-4 w-4 text-[#E50914]" />
               <h2 className="text-base font-black tracking-tight text-white sm:text-lg">
-                Trending Batchmate &amp; Family Rides
+                Trending Rides Going Home
               </h2>
             </div>
 
@@ -440,7 +440,7 @@ export function Step2FindPeople({
                       {ride.hostBadge}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-                      College/Invite Checked ✓
+                      Profile Checked ✓
                     </span>
                   </div>
 

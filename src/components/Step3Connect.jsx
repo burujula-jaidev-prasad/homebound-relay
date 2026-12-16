@@ -12,7 +12,7 @@ import {
 import { DpmCallout } from './DpmCallout';
 
 const QUICK_FRIENDLY_MESSAGES = [
-  "Hi! I'm from the same college, can I join with 1 backpack?",
+  'Hi! Heading home with 1 backpack, can I join your ride?',
   'Will you pass near Salem bypass?',
 ];
 
@@ -81,7 +81,7 @@ export function Step3Connect({
               {ride.hostName} • {ride.origin} → {ride.destination}
             </h2>
             <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm">
-              Trip Host / Car Owner (Batchmate / Alumni) • {ride.dateTime} • {ride.via}
+              Trip Host / Car Owner • {ride.dateTime} • {ride.via}
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export function Step3Connect({
         <div className="max-h-60 space-y-2.5 overflow-y-auto rounded-2xl border border-white/10 bg-[#0A0A0F] p-3.5">
           {chatMessages.length === 0 ? (
             <p className="text-center text-xs text-zinc-500">
-              Tap a quick message below to introduce yourself to your batchmate or Trip Host.
+              Tap a quick message below to introduce yourself to the Trip Host.
             </p>
           ) : (
             chatMessages.map((msg) => (

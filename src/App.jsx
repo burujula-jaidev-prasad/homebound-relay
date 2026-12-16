@@ -20,45 +20,45 @@ import { RelayAssistantBot } from './components/RelayAssistantBot';
 
 const DEFAULT_PROFILE = {
   role: 'seeker',
-  name: 'Jaidev',
-  college: "MBA Batch '26",
-  verifyMethod: 'email',
-  verifyLabel: 'College / Work Email OTP',
-  verifyValue: 'jaidev.mba26@college.edu',
+  name: 'Jaidev Prasad',
+  college: 'Bengaluru • Product & Tech',
+  verifyMethod: 'phone',
+  verifyLabel: 'Phone Number (OTP)',
+  verifyValue: '+91 98XXX XX410',
   hometown: 'Kochi (Kerala)',
 };
 
 export function App() {
-  const [currentStep, setCurrentStep] = useLocalStorage('hbr_step_v4', 1);
-  const [dpmView, setDpmView] = useLocalStorage('hbr_dpm_v4', false);
-  const [profile, setProfile] = useLocalStorage('hbr_profile_v4', DEFAULT_PROFILE);
+  const [currentStep, setCurrentStep] = useLocalStorage('hbr_step_v5', 1);
+  const [dpmView, setDpmView] = useLocalStorage('hbr_dpm_v5', false);
+  const [profile, setProfile] = useLocalStorage('hbr_profile_v5', DEFAULT_PROFILE);
   const [hometownCities, setHometownCities] = useLocalStorage(
-    'hbr_cities_v4',
+    'hbr_cities_v5',
     DEFAULT_HOMETOWN_CITIES,
   );
-  const [rides, setRides] = useLocalStorage('hbr_rides_v4', INITIAL_RIDES);
+  const [rides, setRides] = useLocalStorage('hbr_rides_v5', INITIAL_RIDES);
   const [urgentRequests, setUrgentRequests] = useLocalStorage(
-    'hbr_urgent_v4',
+    'hbr_urgent_v5',
     INITIAL_URGENT_REQUESTS,
   );
   const [incomingRequests, setIncomingRequests] = useLocalStorage(
-    'hbr_host_reqs_v4',
+    'hbr_host_reqs_v5',
     INCOMING_HOST_REQUESTS,
   );
   const [hostViewActive, setHostViewActive] = useLocalStorage(
-    'hbr_host_view_v4',
+    'hbr_host_view_v5',
     false,
   );
   const [selectedRideId, setSelectedRideId] = useLocalStorage(
-    'hbr_selected_ride_v4',
+    'hbr_selected_ride_v5',
     INITIAL_RIDES[0].id,
   );
   const [selectedPickupDrop, setSelectedPickupDrop] = useLocalStorage(
-    'hbr_pickup_drop_v4',
+    'hbr_pickup_drop_v5',
     INITIAL_RIDES[0].pickupDropOptions[0],
   );
-  const [chatByRide, setChatByRide] = useLocalStorage('hbr_chat_v4', {});
-  const [stopIndex, setStopIndex] = useLocalStorage('hbr_stop_idx_v4', 0);
+  const [chatByRide, setChatByRide] = useLocalStorage('hbr_chat_v5', {});
+  const [stopIndex, setStopIndex] = useLocalStorage('hbr_stop_idx_v5', 0);
 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -106,7 +106,7 @@ export function App() {
       const samplePeerRide = {
         id: `ride-friend-${Date.now()}`,
         hostName: 'Rahul K.',
-        hostBadge: `College Alumni • ${shortName}`,
+        hostBadge: `Verified Member • ${shortName}`,
         origin: 'Bengaluru',
         destination: shortName,
         via: 'via Highway Route',
@@ -116,8 +116,8 @@ export function App() {
         fairShare: est.perSeat,
         seatsLeft: 2,
         totalSeats: 3,
-        filterTags: ['Same College', 'Same Hometown / Family'],
-        howYouKnow: `Same College Circle • Hometown: ${clean} • College/Invite Checked ✓`,
+        filterTags: ['Trusted Circle', 'Same Hometown / Family'],
+        howYouKnow: `Trusted Community • Hometown: ${clean} • Profile Checked ✓`,
         pickupDropOptions: [
           `Electronic City Toll → ${shortName} Central`,
           `Silk Board → ${shortName} Bypass`,
@@ -134,7 +134,7 @@ export function App() {
   const handleEnrollSeeker = () => {
     setHostViewActive(false);
     setCurrentStep(2);
-    showToast('Welcome! Pick a verified batchmate or family ride below.');
+    showToast('Welcome! Pick a verified ride going home below.');
   };
 
   const handlePublishHostRide = ({
@@ -160,7 +160,7 @@ export function App() {
       fairShare,
       seatsLeft,
       totalSeats: seatsLeft,
-      filterTags: ['Same College', 'Same Hometown / Family'],
+      filterTags: ['Trusted Circle', 'Same Hometown / Family'],
       howYouKnow: `${hostProfile.college} • ${hostProfile.verifyLabel} Checked ✓`,
       pickupDropOptions: [
         `${origin} Start Hub → ${destination} Main Drop`,
@@ -245,7 +245,7 @@ export function App() {
     const newReq = {
       id: `urg-${Date.now()}`,
       name: profile.name || 'Jaidev',
-      badge: `${profile.college} • College/Invite Checked ✓`,
+      badge: `${profile.college} • Profile Checked ✓`,
       from,
       to,
       reason,
@@ -381,9 +381,9 @@ export function App() {
       <footer className="border-t border-white/10 bg-[#0A0A0F] py-4 text-center text-xs text-zinc-500">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <p>
-            <strong className="text-white">HomeBound Relay</strong> • College &amp; Hometown Seat-Sharing
+            <strong className="text-white">HomeBound Relay</strong> • Trusted Hometown &amp; Community Seat-Sharing
           </p>
-          <p>College/Invite Checked ✓ • Safe Pay • Phone Numbers Stay Hidden</p>
+          <p>Profile Checked ✓ • Safe Pay • Phone Numbers Stay Hidden</p>
         </div>
       </footer>
 

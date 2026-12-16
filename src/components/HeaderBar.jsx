@@ -37,7 +37,7 @@ export function HeaderBar({
                 </span>
               </div>
               <span className="block text-[11px] font-medium text-zinc-400">
-                Verified Campus &amp; Hometown Seat-Sharing
+                Trusted Hometown &amp; Community Seat-Sharing
               </span>
             </div>
           </button>

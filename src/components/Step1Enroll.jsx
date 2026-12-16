@@ -32,13 +32,15 @@ export function Step1Enroll({
   dpmView,
 }) {
   const [role, setRole] = useState(profile.role || 'seeker');
-  const [name, setName] = useState(profile.name || 'Jaidev');
-  const [college, setCollege] = useState(profile.college || "MBA Batch '26");
+  const [name, setName] = useState(profile.name || 'Jaidev Prasad');
+  const [college, setCollege] = useState(
+    profile.college || 'Bengaluru • Product & Tech',
+  );
   const [verifyMethod, setVerifyMethod] = useState(
-    profile.verifyMethod || 'email',
+    profile.verifyMethod || 'phone',
   );
   const [verifyValue, setVerifyValue] = useState(
-    profile.verifyValue || 'jaidev.mba26@college.edu',
+    profile.verifyValue || '+91 98XXX XX410',
   );
   const [hometown, setHometown] = useState(
     profile.hometown || hometownCities[0],
@@ -80,8 +82,8 @@ export function Step1Enroll({
     e.preventDefault();
     const updatedProfile = {
       role,
-      name: name.trim() || 'Jaidev',
-      college: college.trim() || "MBA Batch '26",
+      name: name.trim() || 'Jaidev Prasad',
+      college: college.trim() || 'Bengaluru • Product & Tech',
       verifyMethod,
       verifyLabel: selectedVerifyObj.label,
       verifyValue: verifyValue.trim() || selectedVerifyObj.placeholder,
@@ -130,22 +132,22 @@ export function Step1Enroll({
             <span className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-md bg-[#E50914] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-md shadow-red-600/30">
               <span className="animate-badge-shine pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
               <Sparkles className="h-3 w-3" />
-              Featured Campus Rush • Dec 23
+              Featured Festive Rush • Dec 23
             </span>
             <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
-              98% Match • Your Batch &amp; Hometown
+              98% Match • Trusted Hometown Circle
             </span>
           </div>
 
           <h1 className="text-2xl font-black tracking-tight text-white sm:text-4xl">
             Skip ₹11k Surge Flights.{' '}
             <span className="bg-gradient-to-r from-amber-300 via-white to-emerald-300 bg-clip-text text-transparent">
-              Ride Home With Your Own Batch.
+              Ride Home With People You Trust.
             </span>
           </h1>
 
           <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-            No commercial drivers. No random strangers. Travel home only with verified batchmates, alumni &amp; families from your college or hometown.
+            No commercial drivers. No random strangers. Travel home with verified friends, coworkers, alumni &amp; families from your hometown.
           </p>
 
           {/* Live Gen-Z Savings & Pulse Delighter Strip */}
@@ -155,7 +157,7 @@ export function Step1Enroll({
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-bold text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
-              28 Batchmates Active Now
+              28 Verified Riders Active Now
             </span>
           </div>
 
@@ -208,17 +210,17 @@ export function Step1Enroll({
             }`}
           >
             <CarFront className="h-4 w-4" />
-            I&apos;m Driving Home (Trip Host — Batchmate / Alumni / Family)
+            I&apos;m Driving Home (Trip Host — Friends / Work / Family)
           </button>
         </div>
 
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold text-white">
-              10-Second Comfortable Signup
+              Quick Sign In (10 Seconds)
             </h2>
             <p className="text-xs text-zinc-400 sm:text-sm">
-              Unlock your college &amp; hometown ride feed
+              Sign in normally to unlock rides along your hometown route
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
@@ -228,41 +230,41 @@ export function Step1Enroll({
         </div>
 
         <form onSubmit={handleFormSubmit} className="space-y-5">
-          {/* Name & College */}
+          {/* Name & Workplace / City */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Your Name
+                Full Name
               </label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Jaidev"
+                placeholder="Jaidev Prasad"
                 className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
               />
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-                College / Workplace
+                City / Workplace / Community
               </label>
               <input
                 type="text"
                 required
                 value={college}
                 onChange={(e) => setCollege(e.target.value)}
-                placeholder="MBA Batch '26"
+                placeholder="Bengaluru • Product & Tech"
                 className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
               />
             </div>
           </div>
 
-          {/* Verification Choice */}
+          {/* Sign-In Method */}
           <div>
             <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-              Comfortable Verification Choice
+              Sign In With
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {VERIFICATION_CHOICES.map((choice) => {
@@ -364,7 +366,7 @@ export function Step1Enroll({
             <div className="animate-step-in space-y-4 rounded-2xl border border-amber-400/30 bg-[#0A0A0F]/90 p-4 sm:p-5">
               <div className="flex items-center gap-2 text-sm font-extrabold text-amber-300">
                 <CarFront className="h-4 w-4" />
-                Car Owner (Batchmate / Alumni) Trip Details
+                Car Owner (Trip Host) Details
               </div>
 
               <div>
@@ -466,8 +468,8 @@ export function Step1Enroll({
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E50914] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-red-600/30 transition hover:bg-red-600 sm:text-base"
           >
             {role === 'seeker'
-              ? 'Save & Find Batchmates Going Home →'
-              : 'Publish My Ride & See Classmate Seat Requests →'}
+              ? 'Continue & Find Rides Going Home →'
+              : 'Publish My Ride & See Incoming Requests →'}
           </button>
         </form>
       </section>
@@ -482,10 +484,10 @@ export function Step1Enroll({
                 Your Ride is Live!
               </span>
               <h3 className="mt-2 text-lg font-extrabold text-white">
-                Host Connection View — Classmate Seat Requests
+                Host Connection View — Incoming Seat Requests
               </h3>
               <p className="text-xs text-zinc-400 sm:text-sm">
-                Verified batchmates &amp; hometown peers who want to join your car
+                Verified members &amp; hometown peers who want to join your car
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400">

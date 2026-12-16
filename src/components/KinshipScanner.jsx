@@ -14,8 +14,8 @@ const SCANNER_SPOTS = [
     id: 'spot-kochi',
     rideId: 'ride-kochi',
     shortLabel: 'Kochi • Arjun',
-    circleTag: 'Same College',
-    badge: 'MBA Batchmate • College/Invite Checked ✓',
+    circleTag: 'Trusted Circle',
+    badge: 'Verified Member • Profile Checked ✓',
     route: 'Bengaluru → Kochi',
     fairShare: 1150,
     x: '22%',
@@ -28,7 +28,7 @@ const SCANNER_SPOTS = [
     rideId: 'ride-thrissur',
     shortLabel: 'Thrissur • Family',
     circleTag: 'Same Hometown / Family',
-    badge: 'College Alumni • Thrissur Family Travelling',
+    badge: 'Thrissur Family Car Travelling',
     route: 'Bengaluru → Thrissur',
     fairShare: 1080,
     x: '76%',
@@ -40,8 +40,8 @@ const SCANNER_SPOTS = [
     id: 'spot-madurai',
     rideId: 'ride-madurai',
     shortLabel: 'Madurai • Karthik',
-    circleTag: 'Same College',
-    badge: "Alumni '24 • 3 Mutual Friends",
+    circleTag: 'Trusted Circle',
+    badge: '3 Mutual Contacts • Verified Host',
     route: 'Bengaluru → Madurai',
     fairShare: 1050,
     x: '78%',
@@ -53,8 +53,8 @@ const SCANNER_SPOTS = [
     id: 'spot-cab',
     rideId: 'ride-cab-split',
     shortLabel: 'Cab Split (3/4)',
-    circleTag: 'Same College',
-    badge: '3/4 Classmates Joined • 1 Seat Left',
+    circleTag: 'Trusted Circle',
+    badge: '3/4 Verified Riders Joined • 1 Seat Left',
     route: 'Bengaluru → Kochi / Thrissur / Madurai',
     fairShare: 1280,
     x: '22%',
@@ -67,7 +67,7 @@ const SCANNER_SPOTS = [
     rideId: 'ride-sneha-hyd',
     shortLabel: 'Hyd • Sneha Family',
     circleTag: 'Same Hometown / Family',
-    badge: "Alumni '21 • Family Travelling",
+    badge: 'Family Travelling Together',
     route: 'Bengaluru → Hyderabad',
     fairShare: 1220,
     x: '50%',
@@ -79,8 +79,8 @@ const SCANNER_SPOTS = [
     id: 'spot-meera',
     rideId: 'ride-meera-kochi',
     shortLabel: 'Kochi • Meera',
-    circleTag: 'Same College',
-    badge: "MBA '25 • Women & Family Car",
+    circleTag: 'Trusted Circle',
+    badge: 'Women & Family Car • 4 Mutuals',
     route: 'Bengaluru → Kochi',
     fairShare: 1120,
     x: '50%',
@@ -135,7 +135,7 @@ export function KinshipScanner({
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-zinc-200 transition hover:bg-white/15"
             >
               <Radar className={`h-3.5 w-3.5 text-amber-400 ${rescanning ? 'animate-spin' : ''}`} />
-              {rescanning ? 'Scanning Batchmates...' : 'Rescan Nearby'}
+              {rescanning ? 'Scanning Nearby Riders...' : 'Rescan Nearby'}
             </button>
           </div>
 
@@ -144,9 +144,9 @@ export function KinshipScanner({
               Tap Any Glowing Dot to Preview Your Match
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-              Every dot on the scanner is a verified <strong className="text-emerald-300">Batchmate</strong>,{' '}
+              Every dot on the scanner is a verified <strong className="text-emerald-300">Trusted Member</strong>,{' '}
               <strong className="text-amber-300">Hometown Family</strong>, or{' '}
-              <strong className="text-white">Classmate Cab Split</strong> heading home.
+              <strong className="text-white">Shared Cab Split</strong> heading home.
             </p>
           </div>
 
