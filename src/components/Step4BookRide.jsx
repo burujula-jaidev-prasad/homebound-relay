@@ -57,7 +57,7 @@ export function Step4BookRide({
 
   const whatsappText = `HomeBound Relay — Live Family Trip Share
 Passenger: ${profile.name} (${profile.college})
-Car Owner (Batchmate / Alumni): ${ride.hostName} (${ride.hostBadge})
+Car Owner / Trip Host: ${ride.hostName} (${ride.hostBadge})
 Car Number: ${ride.carModel} • ${ride.carPlate}
 Route: ${ride.origin} → ${ride.destination}
 Pickup & Drop: ${pickupDrop}
@@ -102,7 +102,7 @@ Safe Pay Status: ${
               {ride.origin} → {ride.destination}
             </h2>
             <p className="text-xs text-zinc-300 sm:text-sm">
-              Car Owner (Batchmate / Alumni): <strong className="text-white">{ride.hostName}</strong> • {ride.carModel} ({ride.carPlate})
+              Car Owner / Trip Host: <strong className="text-white">{ride.hostName}</strong> • {ride.carModel} ({ride.carPlate})
             </p>
             <p className="flex items-center gap-1 text-xs font-semibold text-sky-400">
               <MapPin className="h-3.5 w-3.5" />

@@ -37,7 +37,7 @@ function buildBotReply(query, { rides, hometownCities }) {
   // Waitlist / Urgent
   if (q.includes('waitlist') || q.includes('urgent') || q.includes('train') || q.includes('wl')) {
     return {
-      text: 'Stuck on a train waitlist? Post an Urgent Ride Request in Step 2 so verified batchmates and alumni heading home tonight can offer you an empty seat right away.',
+      text: 'Stuck on a train waitlist? Post an Urgent Ride Request in Step 2 so verified riders heading home tonight can offer you an empty seat right away.',
       action: { type: 'step', step: 2, label: 'Go to 2. Find People' },
     };
   }
@@ -112,7 +112,7 @@ function buildBotReply(query, { rides, hometownCities }) {
   // Host / driving home
   if (q.includes('drive') || q.includes('host') || q.includes('offer') || q.includes('seat')) {
     return {
-      text: 'Driving home with empty seats? Switch to "I\'m Driving Home" in Step 1—it auto-calculates Fair Fuel Share (fuel + tolls) and shows incoming requests from batchmates!',
+      text: 'Driving home with empty seats? Switch to "I\'m Driving Home" in Step 1—it auto-calculates Fair Fuel Share (fuel + tolls) and shows incoming requests from verified riders!',
       action: { type: 'step', step: 1, label: 'Open 1. Enter & Enroll' },
     };
   }

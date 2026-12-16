@@ -167,7 +167,7 @@ export function App() {
         `${origin} Bypass → ${destination} City Center`,
       ],
       routeStops: [`${origin} Start`, 'Midway Stop', `Near ${destination}`, `${destination} Home`],
-      chatReply: 'Sure! Happy to have a batchmate along. Seat approved!',
+      chatReply: 'Sure! Happy to share the drive home. Seat approved!',
     };
 
     setRides((prev) => [newRide, ...prev]);
@@ -227,7 +227,7 @@ export function App() {
   const handleSendChat = (text, ride) => {
     const rideId = ride.id;
     const replyText =
-      ride.chatReply || 'Sure! Happy to have a batchmate along. Seat approved!';
+      ride.chatReply || 'Sure! Happy to share the drive home. Seat approved!';
     setChatByRide((prev) => {
       const existing = prev[rideId] || [];
       return {
@@ -253,7 +253,7 @@ export function App() {
       offered: false,
     };
     setUrgentRequests((prev) => [newReq, ...prev]);
-    showToast('Urgent Ride Request posted to college & hometown hosts!');
+    showToast('Urgent Ride Request posted to nearby hometown hosts!');
   };
 
   const handleOfferUrgentLift = (reqId) => {

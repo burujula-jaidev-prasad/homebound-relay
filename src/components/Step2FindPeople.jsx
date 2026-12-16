@@ -392,7 +392,7 @@ export function Step2FindPeople({
               No matching rides for this filter right now
             </p>
             <p className="mt-1 text-xs text-zinc-400">
-              Try clearing your filter or post an Urgent Ride Request so batchmates see you.
+              Try clearing your filter or post an Urgent Ride Request so nearby hosts see you.
             </p>
             <button
               type="button"

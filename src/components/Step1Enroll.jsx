@@ -138,7 +138,7 @@ export function Step1Enroll({
           </h1>
 
           <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-            No commercial drivers. No random strangers. Travel home with verified friends, coworkers, alumni &amp; families from your hometown.
+            No commercial drivers. No random strangers. Travel home with verified friends, coworkers &amp; families from your hometown.
           </p>
 
           {/* Live Gen-Z Savings & Pulse Delighter Strip */}
