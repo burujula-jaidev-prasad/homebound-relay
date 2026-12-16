@@ -15,7 +15,7 @@ export const VERIFICATION_CHOICES = [
   },
   {
     id: 'email',
-    label: 'Personal / Work Email',
+    label: 'Personal Email (Gmail / Yahoo)',
     placeholder: 'jaidev.prasad@gmail.com',
   },
   {
@@ -130,7 +130,7 @@ export const INITIAL_RIDES = [
     seatsLeft: 3,
     totalSeats: 3,
     filterTags: ['Trusted Circle', 'Same Hometown / Family'],
-    howYouKnow: '3 Mutual Contacts • Work Email Checked ✓',
+    howYouKnow: '3 Mutual Contacts • Profile Checked ✓',
     pickupDropOptions: [
       'Silk Board → Mattuthavani',
       'Electronic City → Arapalayam',
@@ -456,7 +456,7 @@ export const DPM_STEP_NOTES = {
   1: {
     framework: 'Two-Sided Onboarding & Data Minimization',
     summary:
-      'Dual-role switcher activates both seat seekers and car owners in under 10 seconds using normal Phone OTP / Email / Google or LinkedIn sign-in—avoiding heavy Aadhaar drop-offs.',
+      'Dual-role switcher activates both seat seekers and car owners in under 10 seconds using normal Phone OTP / Personal Email / Google or LinkedIn sign-in—avoiding Aadhaar and hesitant office-email drop-offs.',
   },
   2: {
     framework: 'JTBD & Two-Sided Network Effects',

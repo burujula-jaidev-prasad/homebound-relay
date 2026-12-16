@@ -34,7 +34,7 @@ export function Step1Enroll({
   const [role, setRole] = useState(profile.role || 'seeker');
   const [name, setName] = useState(profile.name || 'Jaidev Prasad');
   const [college, setCollege] = useState(
-    profile.college || 'Bengaluru • Product & Tech',
+    profile.college || 'Bengaluru • Community Member',
   );
   const [verifyMethod, setVerifyMethod] = useState(
     profile.verifyMethod || 'phone',
@@ -83,7 +83,7 @@ export function Step1Enroll({
     const updatedProfile = {
       role,
       name: name.trim() || 'Jaidev Prasad',
-      college: college.trim() || 'Bengaluru • Product & Tech',
+      college: college.trim() || 'Bengaluru • Community Member',
       verifyMethod,
       verifyLabel: selectedVerifyObj.label,
       verifyValue: verifyValue.trim() || selectedVerifyObj.placeholder,
@@ -248,14 +248,14 @@ export function Step1Enroll({
 
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-zinc-400">
-                City / Workplace / Community
+                Current City / Neighbourhood
               </label>
               <input
                 type="text"
                 required
                 value={college}
                 onChange={(e) => setCollege(e.target.value)}
-                placeholder="Bengaluru • Product & Tech"
+                placeholder="Bengaluru • Community Member"
                 className="w-full rounded-xl border border-white/15 bg-[#0A0A0F] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#E50914] focus:outline-none"
               />
             </div>

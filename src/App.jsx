@@ -21,7 +21,7 @@ import { RelayAssistantBot } from './components/RelayAssistantBot';
 const DEFAULT_PROFILE = {
   role: 'seeker',
   name: 'Jaidev Prasad',
-  college: 'Bengaluru • Product & Tech',
+  college: 'Bengaluru • Community Member',
   verifyMethod: 'phone',
   verifyLabel: 'Phone Number (OTP)',
   verifyValue: '+91 98XXX XX410',
